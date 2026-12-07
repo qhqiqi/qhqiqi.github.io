@@ -86,17 +86,25 @@
     margin: 0 auto;
     color: #fff;
   }
-  .hp-logo {
-    width: 76px;
-    height: 76px;
-    border-radius: 20px;
-    background: #fff;
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
-    margin: 0 auto 2.2rem;
-    display: block;
-    object-fit: contain;
-    padding: 10px;
-    box-sizing: border-box;
+  .hp-typed {
+    margin: 0 auto 1.8rem;
+    min-height: 2.8rem;
+    font-size: 1.52rem;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .hp-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.5rem;
+    margin-left: 3px;
+    vertical-align: -0.16em;
+    background: #0a9ded;
+    animation: hp-blink 1s steps(1) infinite;
+  }
+  @keyframes hp-blink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
   }
   .hp-hero h1 {
     font-size: 4.6rem;
@@ -458,7 +466,7 @@
 
 <section class="hp-hero">
   <div class="hp-hero-inner">
-    <img class="hp-logo" src="/images/qh.jpg" alt="七号工作室 logo" />
+    <p class="hp-typed"><span id="hp-typed-text"></span><i class="hp-caret"></i></p>
     <h1>七号工作室<span class="hp-sub">QH</span></h1>
     <p class="hp-tagline">做网页，也做点游戏里的东西。</p>
     <div class="hp-actions">
@@ -467,6 +475,32 @@
     </div>
   </div>
 </section>
+
+<script>
+  (function () {
+    var el = document.getElementById("hp-typed-text");
+    if (!el) return;
+    var lines = ["欢迎来到七号工作室", "网页制作人：qh_qiqi_", "七号工作室CEO：qh_qiqi_"];
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { el.textContent = lines[0]; return; }
+    var TYPE = 110, DELETE = 55, HOLD = 1700, GAP = 420;
+    var i = 0, pos = 0, deleting = false;
+    function tick() {
+      var text = lines[i % lines.length];
+      if (!deleting) {
+        pos++;
+        el.textContent = text.slice(0, pos);
+        if (pos >= text.length) { deleting = true; return setTimeout(tick, HOLD); }
+        return setTimeout(tick, TYPE);
+      }
+      pos--;
+      el.textContent = text.slice(0, pos);
+      if (pos <= 0) { deleting = false; i++; return setTimeout(tick, GAP); }
+      return setTimeout(tick, DELETE);
+    }
+    tick();
+  })();
+</script>
 
 <section class="hp-wrap" id="about">
   <div class="hp-sec-head">
