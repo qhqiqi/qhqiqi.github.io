@@ -622,7 +622,10 @@
     <div id="music" class="music-player">
       <audio id="music-audio" preload="metadata" loop></audio>
       <button id="music-toggle" class="music-disc" type="button" aria-label="播放或暂停背景音乐" title="播放 / 暂停">
-        <i class="ri-music-2-line"></i>
+        <span class="music-disc-cover"></span>
+        <span class="music-disc-mask"></span>
+        <i class="ri-play-fill music-icon music-icon-play"></i>
+        <i class="ri-pause-fill music-icon music-icon-pause"></i>
       </button>
       <div class="music-meta">
         <span class="music-title">星茶会</span>
@@ -650,25 +653,66 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(145deg, #4b4b4b, #1e1e1e);
+        background: #16181d;
         color: #fff;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
         transition: transform 0.25s ease, box-shadow 0.25s ease;
         position: relative;
+        overflow: hidden;
       }
       .music-disc:hover {
         transform: scale(1.08);
         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
       }
-      .music-disc i {
+      .music-disc-cover {
+        position: absolute;
+        inset: 0;
+        background: url("/music/xch-cover.jpg") center / cover no-repeat;
+      }
+      .music-player.is-playing .music-disc-cover {
+        animation: music-spin 9s linear infinite;
+      }
+      .music-disc-mask {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        z-index: 1;
+      }
+      .music-disc:hover .music-disc-mask,
+      .music-disc:focus-visible .music-disc-mask {
+        opacity: 1;
+      }
+      .music-icon {
+        position: absolute;
+        z-index: 2;
         font-size: 20px;
         line-height: 1;
+        opacity: 0;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+        transition: opacity 0.25s ease;
       }
-      .music-player.is-playing .music-disc {
-        animation: music-spin 4s linear infinite;
+      .music-player:not(.is-playing) .music-icon-play {
+        opacity: 0.9;
       }
-      .music-player.is-playing .music-disc i {
-        animation: music-spin 4s linear infinite reverse;
+      .music-disc:hover .music-icon,
+      .music-disc:focus-visible .music-icon {
+        opacity: 1;
+      }
+      .music-player.is-playing .music-icon-play {
+        display: none;
+      }
+      .music-player:not(.is-playing) .music-icon-pause {
+        display: none;
+      }
+      @media (hover: none) {
+        .music-icon {
+          opacity: 0.9;
+        }
+        .music-disc-mask {
+          opacity: 0.28;
+        }
       }
       @keyframes music-spin {
         to {
