@@ -577,13 +577,13 @@
 
     
     <div id="music" class="music-player">
-      <audio id="music-audio" preload="none" loop></audio>
+      <audio id="music-audio" preload="metadata" loop></audio>
       <button id="music-toggle" class="music-disc" type="button" aria-label="播放或暂停背景音乐" title="播放 / 暂停">
         <i class="ri-music-2-line"></i>
       </button>
       <div class="music-meta">
-        <span class="music-title">星茶会（纯钢琴版）</span>
-        <span class="music-artist">ClannyDango</span>
+        <span class="music-title">星茶会</span>
+        <span class="music-artist">灰澈</span>
       </div>
     </div>
 
@@ -675,12 +675,7 @@
 
     <script>
       (function () {
-        var SONG_ID = "1805939548";
-        var SOURCES = [
-          "https://music.163.com/song/media/outer/url?id=" + SONG_ID + ".mp3",
-          "https://api.injahow.cn/meting/?server=netease&type=url&id=" + SONG_ID,
-          "https://api.i-meto.com/meting/api?server=netease&type=url&id=" + SONG_ID
-        ];
+        var SOURCES = ["/music/xch.mp3"];
         var box = document.getElementById("music");
         var btn = document.getElementById("music-toggle");
         var audio = document.getElementById("music-audio");
