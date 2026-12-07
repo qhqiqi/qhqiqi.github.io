@@ -665,22 +665,172 @@
 
 
     
-    <div id="music">
-    
-    
-    
-    <iframe frameborder="no" border="1" marginwidth="0" marginheight="0" width="200" height="52"
-        src="//music.163.com/outchain/player?type=2&id=492390949&auto=1&height=32"></iframe>
-</div>
+    <div id="music" class="music-player">
+      <audio id="music-audio" preload="none" loop></audio>
+      <button id="music-toggle" class="music-disc" type="button" aria-label="播放或暂停背景音乐" title="播放 / 暂停">
+        <i class="ri-music-2-line"></i>
+      </button>
+      <div class="music-meta">
+        <span class="music-title">星茶会（纯钢琴版）</span>
+        <span class="music-artist">ClannyDango</span>
+      </div>
+    </div>
 
-<style>
-    #music {
+    <style>
+      .music-player {
         position: fixed;
-        right: 15px;
-        bottom: 0;
-        z-index: 998;
-    }
-</style>
+        right: 18px;
+        bottom: 18px;
+        z-index: 999;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+      }
+      .music-disc {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, #4b4b4b, #1e1e1e);
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        position: relative;
+      }
+      .music-disc:hover {
+        transform: scale(1.08);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
+      }
+      .music-disc i {
+        font-size: 20px;
+        line-height: 1;
+      }
+      .music-player.is-playing .music-disc {
+        animation: music-spin 4s linear infinite;
+      }
+      .music-player.is-playing .music-disc i {
+        animation: music-spin 4s linear infinite reverse;
+      }
+      @keyframes music-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .music-meta {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.35;
+        padding: 5px 12px;
+        border-radius: 20px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateX(8px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        pointer-events: none;
+      }
+      .music-player:hover .music-meta,
+      .music-player.is-playing .music-meta,
+      .music-player.has-error .music-meta {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .music-title {
+        font-weight: 600;
+      }
+      .music-artist {
+        font-size: 11px;
+        opacity: 0.72;
+      }
+      @media (max-width: 768px) {
+        .music-player {
+          right: 12px;
+          bottom: 12px;
+        }
+        .music-disc {
+          width: 40px;
+          height: 40px;
+        }
+      }
+    </style>
+
+    <script>
+      (function () {
+        var SONG_ID = "1805939548";
+        var SOURCES = [
+          "https://music.163.com/song/media/outer/url?id=" + SONG_ID + ".mp3",
+          "https://api.injahow.cn/meting/?server=netease&type=url&id=" + SONG_ID,
+          "https://api.i-meto.com/meting/api?server=netease&type=url&id=" + SONG_ID
+        ];
+        var box = document.getElementById("music");
+        var btn = document.getElementById("music-toggle");
+        var audio = document.getElementById("music-audio");
+        var artist = box ? box.querySelector(".music-artist") : null;
+        if (!box || !btn || !audio || !artist) return;
+
+        var DEFAULT_ARTIST = artist.textContent;
+        var index = 0;
+
+        function fail(msg) {
+          box.classList.add("has-error");
+          box.classList.remove("is-playing");
+          artist.textContent = msg;
+        }
+
+        function load(i) {
+          if (i >= SOURCES.length) {
+            fail("音乐暂时无法播放");
+            return;
+          }
+          index = i;
+          audio.src = SOURCES[i];
+        }
+
+        function play() {
+          var p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(function () {
+              fail("点击重试");
+            });
+          }
+        }
+
+        btn.addEventListener("click", function () {
+          if (!audio.getAttribute("src")) {
+            load(0);
+            play();
+            return;
+          }
+          if (audio.paused) play();
+          else audio.pause();
+        });
+
+        audio.addEventListener("playing", function () {
+          box.classList.add("is-playing");
+          box.classList.remove("has-error");
+          artist.textContent = DEFAULT_ARTIST;
+        });
+
+        audio.addEventListener("pause", function () {
+          box.classList.remove("is-playing");
+        });
+
+        audio.addEventListener("error", function () {
+          if (index + 1 < SOURCES.length) load(index + 1);
+          else fail("音乐暂时无法播放");
+        });
+      })();
+    </script>
+
+
     
     
 
