@@ -23,6 +23,115 @@ body {
     width: 80rem !important;
   }
 }
+/* ===========================================================
+   暗色模式修正
+   主题原有的 body.darkmode 只是把 body 设成 rgba(0,0,0,.6)，
+   叠在白色底上等于一块灰色（#666），文字和卡片都不成体系。
+   这里补一套真正的暗色配色，全站 21 个页面共用。
+   =========================================================== */
+body.darkmode {
+  background: #12161c;
+}
+
+/* 画布粒子特效在深色底上会显示成白色划痕，直接隐藏 */
+body.darkmode #app canvas,
+body.darkmode body > canvas,
+body.darkmode canvas.particle {
+  display: none !important;
+}
+
+body.darkmode .sidebar {
+  background-color: #0d1015;
+}
+
+body.darkmode .footer,
+body.darkmode .footer li,
+body.darkmode .footer a {
+  color: #7d8794;
+}
+
+/* ---------- 首页自定义板块 ---------- */
+body.darkmode .hp-sec-head h2 {
+  color: #e9edf3;
+}
+body.darkmode .hp-en {
+  color: #6f7b89;
+}
+body.darkmode .hp-about p {
+  color: #b3bcc7;
+}
+body.darkmode .hp-about b {
+  color: #e9edf3;
+}
+
+body.darkmode .hp-card {
+  background: #191f27;
+  border-color: #2a323d;
+}
+body.darkmode .hp-card:hover {
+  border-color: #3d5f7d;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+}
+body.darkmode .hp-card h3 {
+  color: #e9edf3;
+}
+body.darkmode .hp-card p {
+  color: #9aa4b1;
+}
+body.darkmode .hp-card-kind {
+  color: #6f7b89;
+}
+body.darkmode .hp-card-ico {
+  background: rgba(56, 167, 240, 0.14);
+  color: #4cb0f0;
+}
+body.darkmode .hp-card-go,
+body.darkmode .hp-more,
+body.darkmode .hp-contact-note a {
+  color: #4cb0f0;
+}
+
+body.darkmode .hp-tag {
+  background: rgba(255, 255, 255, 0.07);
+  color: #aab4c0;
+}
+
+body.darkmode .hp-fact {
+  background: #191f27;
+  border-color: #2a323d;
+}
+body.darkmode .hp-fact dt {
+  color: #7d8794;
+}
+body.darkmode .hp-fact dd {
+  color: #e9edf3;
+}
+
+body.darkmode .hp-post time {
+  color: #6f7b89;
+}
+body.darkmode .hp-post h3 {
+  color: #e9edf3;
+}
+body.darkmode .hp-post p {
+  color: #8c96a3;
+}
+body.darkmode .hp-post:hover h3 {
+  color: #4cb0f0;
+}
+
+body.darkmode .hp-contact-note {
+  color: #8c96a3;
+}
+body.darkmode .hp-btn-ghost {
+  color: #e9edf3;
+  border-color: rgba(255, 255, 255, 0.38);
+}
+body.darkmode .hp-btn-ghost:hover {
+  border-color: #4cb0f0;
+  color: #4cb0f0;
+}
+
 @media (max-width: 768px) {
   .tocbot {
     display: none !important;
