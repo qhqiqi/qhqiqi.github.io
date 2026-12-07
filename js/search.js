@@ -37,6 +37,13 @@ var searchFunc = function (path, search_id, content_id) {
       var $input = document.getElementById(search_id);
       var $resultContent = document.getElementById(content_id);
 
+      $input.setAttribute("placeholder", "搜索文章…");
+      $resultContent.innerHTML =
+        BTN +
+        '<div class="search-result-empty"><p>共 ' +
+        datas.length +
+        ' 篇文章，输入关键词开始搜索</p></div>';
+
       $input.addEventListener('input', function () {
         var str = '<ul class="search-result-list">';
         var keywords = this.value.trim().toLowerCase().split(/[\s]+/);
@@ -45,6 +52,7 @@ var searchFunc = function (path, search_id, content_id) {
           return;
         }
         // perform local searching
+        var hitCount = 0;
         datas.forEach(function (data) {
           var isMatch = true;
           // var content_index = [];
@@ -80,7 +88,8 @@ var searchFunc = function (path, search_id, content_id) {
           }
           // show search results
           if (isMatch) {
-            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+            hitCount++;
+            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data.title.trim() + "</a>";
             var content = data.content.trim().replace(/<[^>]+>/g, "");
             if (first_occur >= 0) {
               // cut out 100 characters
@@ -113,10 +122,19 @@ var searchFunc = function (path, search_id, content_id) {
           }
         });
         str += "</ul>";
-        if (str.indexOf('<li>') === -1) {
-          return $resultContent.innerHTML = BTN + "<div class=\"search-result-empty\"><p><i class=\"fe fe-tired\"></i> 没有找到内容，更换下搜索词试试吧~<p></div>";
+        if (hitCount === 0) {
+          return $resultContent.innerHTML =
+            BTN +
+            '<div class="search-result-empty"><p>没有找到「' +
+            $input.value.trim() +
+            '」相关内容，换个关键词试试</p></div>';
         }
-        $resultContent.innerHTML = BTN + str;
+        $resultContent.innerHTML =
+          BTN +
+          '<div class="search-result-empty"><p>找到 ' +
+          hitCount +
+          ' 篇相关文章</p></div>' +
+          str;
       });
     }
   });
